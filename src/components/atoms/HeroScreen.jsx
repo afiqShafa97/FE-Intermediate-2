@@ -1,38 +1,15 @@
 import '/src/style.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import MuteButton from '/src/components/atoms/MuteButton';
-import squidVideo from '/src/assets/squid.mp4';
-import interstellarVideo from '/src/assets/interstellar.mp4';
-import dilanVideo from '/src/assets/dilan.mp4';
-
-const movies = [
-  {
-    title: 'Squid Game',
-    description:
-      'Ratusan pemain yang kekurangan uang menerima undangan aneh untuk bersaing dalam permainan anak-anak. Di dalam, hadiah yang menggoda menunggu dengan taruhan tinggi yang mematikan: game bertahan hidup yang memiliki hadiah 45,6 miliar won yang dipertaruhkan.',
-    ageRating: '18+',
-    video: squidVideo,
-  },
-  {
-    title: 'Interstellar',
-    description:
-      'Sekelompok penjelajah melakukan perjalanan menembus wormhole di luar angkasa demi mencari rumah baru bagi umat manusia, saat waktu, cinta, dan pengorbanan diuji di sepanjang misi mereka.',
-    ageRating: '13+',
-    video: interstellarVideo,
-  },
-  {
-    title: 'Dilan 1990',
-    description:
-      'Milea, siswi pindahan dari Jakarta, bertemu Dilan yang unik, percaya diri, dan penuh kejutan. Kedekatan mereka tumbuh menjadi kisah cinta remaja yang manis sekaligus rumit.',
-    ageRating: '13+',
-    video: dilanVideo,
-  },
-];
+import { useMovieStore } from '/src/stores/movieStore';
 
 const HeroScreen = ({ isMuted, toggleMute }) => {
-  const [activeMovieIndex, setActiveMovieIndex] = useState(0);
   const videoRef = useRef(null);
-  const activeMovie = movies[activeMovieIndex];
+  const heroMovies = useMovieStore((state) => state.heroMovies);
+  const activeMovieIndex = useMovieStore((state) => state.activeMovieIndex);
+  const showPreviousMovie = useMovieStore((state) => state.showPreviousMovie);
+  const showNextMovie = useMovieStore((state) => state.showNextMovie);
+  const activeMovie = heroMovies[activeMovieIndex];
 
   useEffect(() => {
     if (videoRef.current) {
@@ -40,14 +17,6 @@ const HeroScreen = ({ isMuted, toggleMute }) => {
       videoRef.current.play().catch(() => {});
     }
   }, [activeMovieIndex]);
-
-  const showPreviousMovie = () => {
-    setActiveMovieIndex((prev) => (prev === 0 ? movies.length - 1 : prev - 1));
-  };
-
-  const showNextMovie = () => {
-    setActiveMovieIndex((prev) => (prev === movies.length - 1 ? 0 : prev + 1));
-  };
 
   return (
     <section className="hero">

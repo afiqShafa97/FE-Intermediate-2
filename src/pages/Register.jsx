@@ -1,31 +1,19 @@
 import { Link, useNavigate } from 'react-router';
-import Form from '../components/layouts/form';
+import Form from '../components/layouts/Form';
+import { useAuthStore } from '../stores/authStore';
 
 export const Register = () => {
   const navigate = useNavigate();
-
-  const isValidPassword = (password) => {
-    const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    return regex.test(password);
-  };
+  const register = useAuthStore((state) => state.register);
 
   const handleRegister = ({ username, password, confirmPassword }) => {
-    if (!username || !password || !confirmPassword) {
-      alert('Semua kolom harus diisi.');
+    const result = register({ username, password, confirmPassword });
+
+    if (!result.success) {
+      alert(result.message);
       return;
     }
 
-    if (password !== confirmPassword) {
-      alert('Konfirmasi kata sandi tidak cocok.');
-      return;
-    }
-
-    if (!isValidPassword(password)) {
-      alert('Kata sandi harus minimal 8 karakter, mengandung huruf besar, angka, dan simbol.');
-      return;
-    }
-
-    localStorage.setItem('user', JSON.stringify({ username, password }));
     navigate('/');
   };
 
@@ -44,6 +32,6 @@ export const Register = () => {
       }
     />
   );
-}
+};
 
-export default Register 
+export default Register;

@@ -1,22 +1,20 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { useAuthStore } from "../../stores/authStore";
 import "/src/style.css";
 
 const Profile = () => {
     const navigate = useNavigate();
-    const [user, setUser] = useState(null);
+    const user = useAuthStore((state) => state.user);
+    const changePassword = useAuthStore((state) => state.changePassword);
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    // render
     useEffect(() => {
-        const storedUser = JSON.parse(localStorage.getItem("user"));
-        if (!storedUser) {
+        if (!user) {
             navigate("/");
-        } else {
-            setUser(storedUser);
         }
-    }, [navigate]);
+    }, [user, navigate]);
 
     useEffect(() => {
         document.body.classList.add("auth-page");
@@ -27,30 +25,15 @@ const Profile = () => {
     }, []);
 
     const handleChangePassword = () => {
-        if (!newPassword || !confirmPassword) {
-            alert("Kata sandi baru harus diisi.");
-            return;
-        }
-        if (newPassword !== confirmPassword) {
-            alert("Konfirmasi kata sandi tidak cocok.");
-            return;
-        }
-        if (!isValidPassword(newPassword)) {
-            alert("Kata sandi harus minimal 8 karakter, mengandung huruf besar, angka, dan simbol.");
+        const result = changePassword({ newPassword, confirmPassword });
+
+        if (!result.success) {
+            alert(result.message);
             return;
         }
 
-        // buat jika misalnya pake akun yang beda
-        const updatedUser = { ...user, password: newPassword };
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-        setUser(updatedUser); 
         alert("Kata sandi berhasil diperbarui!");
         navigate("/home");
-    };
-
-    const isValidPassword = (password) => {
-        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-        return regex.test(password);
     };
 
     return (

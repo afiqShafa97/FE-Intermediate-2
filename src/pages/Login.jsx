@@ -1,26 +1,28 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router';
-import Form from '../components/layouts/form';
+import Form from '../components/layouts/Form';
+import { useAuthStore } from '../stores/authStore';
 
 const Login = () => {
   const navigate = useNavigate();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const login = useAuthStore((state) => state.login);
 
   useEffect(() => {
-    if (localStorage.getItem('isAuthenticated') === 'true') {
+    if (isAuthenticated) {
       navigate('/home');
     }
-  }, [navigate]);
+  }, [isAuthenticated, navigate]);
 
   const handleLogin = ({ username, password }) => {
-    const storedUser = JSON.parse(localStorage.getItem('user'));
+    const result = login({ username, password });
 
-    if (storedUser && storedUser.username === username && storedUser.password === password) {
-      localStorage.setItem('isAuthenticated', 'true');
-      navigate('/home');
+    if (!result.success) {
+      alert(result.message);
       return;
     }
 
-    alert('Username atau kata sandi salah.');
+    navigate('/home');
   };
 
   return (
@@ -38,6 +40,6 @@ const Login = () => {
       }
     />
   );
-}
+};
 
-export default Login
+export default Login;
