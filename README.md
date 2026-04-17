@@ -14,3 +14,32 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## MockAPI + Axios
+
+The app uses Axios in `src/services/api` and reads the MockAPI base URL from:
+
+```env
+VITE_MOCKAPI_BASE_URL=https://YOUR_PROJECT_ID.mockapi.io/api/v1
+```
+
+MockAPI setup:
+
+1. Open `https://mockapi.io` and create a project.
+2. Create a resource named `movies`.
+3. Add these fields:
+   - `title` as string
+   - `image` as string
+   - `category` as string
+4. Copy the project API URL, then create `.env` from `.env.example`.
+5. Replace `YOUR_PROJECT_ID` with your MockAPI project ID.
+6. Restart the Vite dev server.
+
+The CRUD endpoints used by the app are:
+
+```txt
+GET    /movies
+POST   /movies
+PUT    /movies/:id
+DELETE /movies/:id
+```
