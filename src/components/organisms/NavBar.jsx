@@ -12,7 +12,7 @@ const Navbar = () => {
             <Link to="/"><img className="logo" src={ChillLogo} width="100" alt="logo" /></Link>
             <li><Link to="/series">Series</Link></li>
             <li><Link to="/film">Film</Link></li>
-            <li><Link to="/register">Daftar Saya</Link></li>
+            <li><Link to="/daftar-saya">Daftar Saya</Link></li>
           </ul>
           <ProfileNav />
         </div>

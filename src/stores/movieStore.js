@@ -1,38 +1,31 @@
 import { create } from 'zustand';
-import { movieApi } from '../services/api/movieApi';
 
-import allOfUs from '/src/assets/allofus.png';
-import blueLock from '/src/assets/bluelock.png';
+import allOfUsAreDead from '/src/assets/allofusaredead.png';
+import bigHero6 from '/src/assets/bighero6.png';
 import dilanVideo from '/src/assets/dilan.mp4';
-import dontLook from '/src/assets/dontlook.png';
+import dutyAfterSchool from '/src/assets/dutyafterschool.png';
 import interstellarVideo from '/src/assets/interstellar.mp4';
-import otto from '/src/assets/otto.png';
+import jurassicWorld from '/src/assets/jurassicworld.png';
+import littleMermaid from '/src/assets/littlemermaid.png';
+import missing from '/src/assets/missing.png';
+import quantumania from '/src/assets/quantumania.png';
+import sonic2TheHedgehog from '/src/assets/sonic2thehedgehog.png';
 import squidVideo from '/src/assets/squid.mp4';
-import top1 from '/src/assets/top1.png';
-import top2 from '/src/assets/top2.png';
-import top3 from '/src/assets/top3.png';
+import suzume from '/src/assets/suzume.png';
+import theTomorrowWar from '/src/assets/thetomorrowwar.png';
 import top4 from '/src/assets/top4.png';
 import top5 from '/src/assets/top5.png';
-import trend1 from '/src/assets/trend1.png';
-import trend2 from '/src/assets/trend2.png';
 import trend3 from '/src/assets/trend3.png';
 import trend4 from '/src/assets/trend4.png';
 import trend5 from '/src/assets/trend5.png';
 
 const localMovies = [
-  { src: dontLook, alt: "Don't Look Up" },
-  { src: allOfUs, alt: 'All of Us Are Dead' },
-  { src: blueLock, alt: 'Blue Lock' },
-  { src: otto, alt: 'A Man Called Otto' },
+  { src: littleMermaid, alt: 'The Little Mermaid' },
+  { src: dutyAfterSchool, alt: 'Duty After School' },
+  { src: bigHero6, alt: 'Big Hero 6' },
+  { src: allOfUsAreDead, alt: 'All of Us Are Dead' },
+  { src: missing, alt: 'Missing' },
 ];
-
-const toViewMovie = (movie) => ({
-  id: movie.id,
-  title: movie.title,
-  category: movie.category,
-  src: movie.image || movie.src,
-  alt: movie.title || movie.alt,
-});
 
 export const useMovieStore = create((set) => ({
   heroMovies: [
@@ -60,99 +53,20 @@ export const useMovieStore = create((set) => ({
   ],
   movies: localMovies,
   topMovies: [
-    { src: top1, alt: 'Avatar 1' },
-    { src: top2, alt: 'Avatar 2' },
-    { src: top3, alt: 'Avatar 3' },
+    { src: suzume, alt: 'Suzume' },
+    { src: jurassicWorld, alt: 'Jurassic World' },
+    { src: sonic2TheHedgehog, alt: 'Sonic the Hedgehog 2' },
     { src: top4, alt: 'Avatar 4' },
     { src: top5, alt: 'Avatar 5' },
   ],
   trendingMovies: [
-    { src: trend1, alt: 'Trending 1' },
-    { src: trend2, alt: 'Trending 2' },
+    { src: theTomorrowWar, alt: 'The Tomorrow War' },
+    { src: quantumania, alt: 'Ant-Man and the Wasp: Quantumania' },
     { src: trend3, alt: 'Trending 3' },
     { src: trend4, alt: 'Trending 4' },
     { src: trend5, alt: 'Trending 5' },
   ],
   activeMovieIndex: 0,
-  isLoading: false,
-  error: null,
-
-  fetchMovies: async () => {
-    set({ isLoading: true, error: null });
-
-    try {
-      const movies = await movieApi.getMovies();
-      set({
-        movies: movies.length > 0 ? movies.map(toViewMovie) : localMovies,
-        isLoading: false,
-      });
-    } catch (error) {
-      set({
-        movies: localMovies,
-        isLoading: false,
-        error: error.message || 'Gagal mengambil data film.',
-      });
-    }
-  },
-
-  addMovie: async (movie) => {
-    set({ isLoading: true, error: null });
-
-    try {
-      const createdMovie = await movieApi.addMovie(movie);
-      set((state) => ({
-        movies: [toViewMovie(createdMovie), ...state.movies.filter((item) => item.id)],
-        isLoading: false,
-      }));
-      return { success: true };
-    } catch (error) {
-      set({
-        isLoading: false,
-        error: error.message || 'Gagal menambah film.',
-      });
-      return { success: false };
-    }
-  },
-
-  updateMovie: async (id, movie) => {
-    set({ isLoading: true, error: null });
-
-    try {
-      const updatedMovie = await movieApi.updateMovie(id, movie);
-      set((state) => ({
-        movies: state.movies.map((item) =>
-          item.id === id ? toViewMovie(updatedMovie) : item,
-        ),
-        isLoading: false,
-      }));
-      return { success: true };
-    } catch (error) {
-      set({
-        isLoading: false,
-        error: error.message || 'Gagal mengubah film.',
-      });
-      return { success: false };
-    }
-  },
-
-  deleteMovie: async (id) => {
-    set({ isLoading: true, error: null });
-
-    try {
-      await movieApi.deleteMovie(id);
-      set((state) => ({
-        movies: state.movies.filter((movie) => movie.id !== id),
-        isLoading: false,
-      }));
-      return { success: true };
-    } catch (error) {
-      set({
-        isLoading: false,
-        error: error.message || 'Gagal menghapus film.',
-      });
-      return { success: false };
-    }
-  },
 
   showPreviousMovie: () => {
     set((state) => ({
