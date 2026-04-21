@@ -437,10 +437,17 @@ a:hover {
 }
 
 .continue-movie-list {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-start;
-  overflow-x: visible;
-  scroll-snap-type: none;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.continue-movie-list::-webkit-scrollbar {
+  display: none;
 }
 
 .daftar-saya-page {
@@ -535,6 +542,7 @@ a:hover {
 .movie-card {
   flex: 0 0 auto;
   max-width: 300px;
+  scroll-snap-align: start;
 }
 
 .movie-card-actions {
