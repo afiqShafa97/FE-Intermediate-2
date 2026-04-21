@@ -1,6 +1,13 @@
-import '/src/style.css';
+import '/src/style.css'
 
-const Genre = ({ logoSrc, copyrightText, genres, helpLinks }) => {
+interface GenreProps {
+  logoSrc: string
+  copyrightText: string
+  genres: string[]
+  helpLinks: string[]
+}
+
+const Genre = ({ logoSrc, copyrightText, genres, helpLinks }: GenreProps) => {
   return (
     <footer className="footer">
       <div id="copyright">
@@ -24,7 +31,7 @@ const Genre = ({ logoSrc, copyrightText, genres, helpLinks }) => {
         </div>
       </div>
     </footer>
-  );
+  )
 }
 
-export default Genre;
+export default Genre

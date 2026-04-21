@@ -1,7 +1,8 @@
-import { Link } from 'react-router';
-import ChillLogo from '/src/assets/chill-logo.png';
-import ProfileNav from '/src/components/atoms/ProfileNav';
-import '/src/style.css';
+import { Link } from 'react-router'
+
+import ChillLogo from '/src/assets/chill-logo.png'
+import ProfileNav from '/src/components/atoms/ProfileNav'
+import '/src/style.css'
 
 const Navbar = () => {
   return (
@@ -18,7 +19,7 @@ const Navbar = () => {
         </div>
       </nav>
     </header>
-  );
+  )
 }
 
-export default Navbar;
+export default Navbar
