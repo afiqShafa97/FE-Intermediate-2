@@ -584,6 +584,74 @@ a:hover {
   margin: 8px 0 14px;
 }
 
+.rating-form {
+  align-items: flex-start;
+}
+
+.rating-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgb(75, 85, 99);
+  border-radius: 12px;
+  background: rgba(22, 22, 22, 0.9);
+}
+
+.rating-preview-poster {
+  width: 120px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.rating-slider-group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rating-label {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rating-slider {
+  width: min(100%, 260px);
+  accent-color: #3254ff;
+  cursor: pointer;
+}
+
+.rating-card-content {
+  margin-top: 10px;
+}
+
+.rating-card-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.rating-card-value {
+  margin: 0;
+  color: #dfdfdf;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .rating-preview-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rating-preview-poster {
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
 .melanjutkan {
   width: 100%;
   max-width: 300px;

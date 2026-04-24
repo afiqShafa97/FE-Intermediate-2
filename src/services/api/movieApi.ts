@@ -18,6 +18,7 @@ const normalizeMovie = (movie: PartialMovieApiRecord): MovieApiRecord => ({
   title: movie.title || movie.alt || 'Untitled Movie',
   image: movie.image || movie.src || '',
   category: movie.category || 'movies',
+  rating: typeof movie.rating === 'number' ? movie.rating : undefined,
 })
 
 export const movieApi = {

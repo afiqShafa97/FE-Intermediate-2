@@ -16,6 +16,7 @@ export interface MovieApiRecord {
   title: string
   image: string
   category: string
+  rating?: number
 }
 
 export interface ViewMovie {
@@ -24,4 +25,5 @@ export interface ViewMovie {
   category: string
   src: string
   alt: string
+  rating?: number
 }
