@@ -62,6 +62,7 @@ const availableMovies = favoriteAssetNames
     const title = titleByAssetName[assetName] || formatTitle(path)
 
     return {
+      assetName,
       path,
       title,
       src: movieAssetModules[path],
@@ -69,11 +70,30 @@ const availableMovies = favoriteAssetNames
     }
   })
 
+const imageUrlByAssetName = availableMovies.reduce<Record<string, string>>((map, movie) => {
+  map[movie.assetName] = movie.src
+  return map
+}, {})
+
+const resolveMovieImage = (image: string): string => {
+  if (!image) {
+    return ''
+  }
+
+  if (image.startsWith('http://') || image.startsWith('https://')) {
+    return image
+  }
+
+  const assetName = image.split('/').pop() ?? image
+
+  return imageUrlByAssetName[assetName] || imageUrlByAssetName[image] || image
+}
+
 const toViewMovie = (movie: MovieApiRecord): ViewMovie => ({
   id: movie.id,
   title: movie.title,
   category: movie.category,
-  src: movie.image,
+  src: resolveMovieImage(movie.image),
   alt: movie.title,
 })
 
@@ -157,7 +177,7 @@ const DaftarSaya = () => {
     try {
       const createdMovie = await movieApi.addMovie({
         title: selectedMovie.title,
-        image: selectedMovie.path,
+        image: selectedMovie.assetName,
         category: 'favorite',
       })
 
@@ -184,7 +204,7 @@ const DaftarSaya = () => {
     try {
       const updatedMovie = await movieApi.updateMovie(id, {
         title: selectedMovie.title,
-        image: selectedMovie.path,
+        image: selectedMovie.assetName,
         category: 'favorite',
       })
 
